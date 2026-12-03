@@ -6,7 +6,7 @@ st.set_page_config(
     page_title="Hina | A Universe of Her Own",
     page_icon="✨",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="collapsed"
 )
 
 st.markdown("""
@@ -56,8 +56,6 @@ birthday_html = r"""
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For Hina</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -92,7 +90,7 @@ button {
 
 #universe {
     position: relative;
-    min-height: 920px;
+    min-height: 1100px;
     overflow: hidden;
     background:
         radial-gradient(ellipse at 50% 35%, #28213d 0%, transparent 48%),
@@ -108,18 +106,13 @@ button {
     pointer-events: none;
 }
 
-#stars {
-    z-index: 0;
-}
-
-#confetti {
-    z-index: 10;
-}
+#stars { z-index: 0; }
+#confetti { z-index: 10; }
 
 .screen {
     position: relative;
     z-index: 2;
-    min-height: 920px;
+    min-height: 950px;
     padding: 55px 20px;
     display: flex;
     align-items: center;
@@ -177,9 +170,7 @@ button {
     border-color: #f3a9c660;
 }
 
-h1, h2, h3, p {
-    margin-top: 0;
-}
+h1, h2, h3, p { margin-top: 0; }
 
 .intro-title {
     font-family: 'Cormorant Garamond', serif;
@@ -206,8 +197,8 @@ h1, h2, h3, p {
     color: #fff1e5;
     background: linear-gradient(120deg, #a66c82, #65405e);
     border-radius: 50px;
-    padding: 16px 29px;
-    margin-top: 30px;
+    padding: 16px 25px;
+    margin: 12px 5px;
     cursor: pointer;
     font-size: 10px;
     letter-spacing: 3px;
@@ -338,58 +329,127 @@ h1, h2, h3, p {
     font-size: 10px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    margin-bottom: 15px;
+    margin: 25px 0 10px;
 }
+
+/* NEW PREMIUM CAKE */
 
 .cake {
-    width: 175px;
-    height: 130px;
+    width: 290px;
+    height: 250px;
     position: relative;
-    margin: 48px auto 30px;
+    margin: 20px auto 28px;
+    display: block;
+    isolation: isolate;
 }
 
-.cake-base {
+.cake-plate {
     position: absolute;
-    bottom: 0;
-    width: 175px;
-    height: 75px;
-    border-radius: 12px 12px 22px 22px;
-    background: linear-gradient(120deg, #f6b8ce, #b76f92);
-    box-shadow: 0 15px 40px #e69bb933;
+    width: 280px;
+    height: 23px;
+    bottom: 7px;
+    left: 5px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff8f5, #d9a5bd);
+    box-shadow: 0 8px 25px #e8a6c650;
+    z-index: 1;
 }
 
-.cake-base:before {
+.cake-bottom {
+    position: absolute;
+    width: 220px;
+    height: 78px;
+    left: 35px;
+    bottom: 27px;
+    border-radius: 12px 12px 22px 22px;
+    background: linear-gradient(110deg, #d982a8, #f5b8d0 50%, #c8759e);
+    box-shadow: 0 12px 25px #0005;
+    z-index: 2;
+}
+
+.cake-bottom:before {
     content: "";
     position: absolute;
-    top: 0;
     width: 100%;
-    height: 20px;
+    height: 21px;
+    top: -9px;
+    left: 0;
     border-radius: 50%;
-    background: #ffe3e9;
+    background: #ffe5ed;
+}
+
+.cake-top {
+    position: absolute;
+    width: 180px;
+    height: 52px;
+    left: 55px;
+    bottom: 96px;
+    border-radius: 50%;
+    background: linear-gradient(110deg, #f9c6d9, #ffeaf0, #e8a3c2);
+    z-index: 3;
+}
+
+.cake-name {
+    position: absolute;
+    z-index: 5;
+    width: 220px;
+    left: 35px;
+    bottom: 57px;
+    text-align: center;
+    color: #fff8f5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #8d3c65;
+}
+
+.cake-top-label {
+    position: absolute;
+    z-index: 6;
+    width: 180px;
+    left: 55px;
+    bottom: 113px;
+    text-align: center;
+    color: #9c456f;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
 }
 
 .candle {
     position: absolute;
-    width: 8px;
-    height: 45px;
-    bottom: 72px;
-    background: repeating-linear-gradient(45deg, #f9dfb4 0 5px, #b76f92 5px 9px);
-    border-radius: 4px;
+    width: 10px;
+    height: 47px;
+    bottom: 140px;
+    z-index: 7;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff0c9 0 6px,
+        #d887ae 6px 11px
+    );
+    box-shadow: 0 0 8px #fff4;
 }
 
-.candle:nth-child(2) { left: 48px; }
-.candle:nth-child(3) { left: 84px; }
-.candle:nth-child(4) { left: 120px; }
+.candle.one { left: 105px; }
+.candle.two { left: 140px; }
+.candle.three { left: 175px; }
 
 .flame {
     position: absolute;
-    width: 12px;
-    height: 19px;
-    background: radial-gradient(ellipse, #fff9bd 0%, #ffbd58 55%, #ff7b4d 100%);
-    border-radius: 50% 50% 45% 45%;
-    top: -21px;
+    width: 13px;
+    height: 21px;
+    top: -23px;
     left: -2px;
-    filter: drop-shadow(0 0 9px #ffbe5a);
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(
+        ellipse,
+        #fffbd0 0%,
+        #ffc35d 55%,
+        #ff8050 100%
+    );
+    filter: drop-shadow(0 0 10px #ffc35d);
     animation: flicker .3s infinite alternate;
 }
 
@@ -401,7 +461,8 @@ h1, h2, h3, p {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
+    margin: 15px auto;
 }
 
 .letter {
@@ -413,7 +474,6 @@ h1, h2, h3, p {
     border-radius: 8px;
     box-shadow: 0 20px 70px #0008;
     text-align: left;
-    transform-origin: top;
     animation: unfold .9s ease both;
 }
 
@@ -441,12 +501,7 @@ h1, h2, h3, p {
     font-size: 10px;
     letter-spacing: 3px;
     margin-top: 45px;
-}
-
-.spark {
-    position: absolute;
-    color: #f4d49b;
-    animation: twinkle 2s ease-in-out infinite alternate;
+    padding-bottom: 25px;
 }
 
 @keyframes float {
@@ -465,27 +520,28 @@ h1, h2, h3, p {
 }
 
 @keyframes unfold {
-    from { opacity: 0; transform: perspective(600px) rotateX(-25deg) scale(.9); }
-    to { opacity: 1; transform: perspective(600px) rotateX(0) scale(1); }
-}
-
-@keyframes twinkle {
-    from { opacity: .2; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.3); }
-}
-
-@media(max-width:600px) {
-    #universe, .screen {
-        min-height: 900px;
+    from {
+        opacity: 0;
+        transform: perspective(600px) rotateX(-25deg) scale(.9);
     }
+    to {
+        opacity: 1;
+        transform: perspective(600px) rotateX(0) scale(1);
+    }
+}
+
+@media(max-width: 420px) {
+    #universe { min-height: 1150px; }
 
     .screen {
-        padding: 35px 18px;
+        min-height: 1050px;
+        padding: 35px 14px;
     }
 
-    .planet-area {
-        transform: scale(.85);
-        margin: 0 auto;
+    .cake {
+        transform: scale(.88);
+        transform-origin: top center;
+        margin-bottom: 0;
     }
 
     .message-card {
@@ -495,19 +551,28 @@ h1, h2, h3, p {
     .message-card p {
         font-size: 20px;
     }
+
+    .gold-button {
+        padding: 15px 17px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div id="universe">
 
 <canvas id="stars"></canvas>
 <canvas id="confetti"></canvas>
 
-<!-- INTRO SCREEN -->
+<!-- INTRO -->
+
 <section class="screen" id="intro">
     <div class="intro-content">
+
         <div class="eyebrow">A special little universe</div>
 
         <div class="intro-orb">✦</div>
@@ -527,105 +592,142 @@ h1, h2, h3, p {
             ENTER YOUR UNIVERSE ✨
         </button>
 
-        <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+        <div class="footer">
+            MADE WITH LOVE · JUST FOR YOU
+        </div>
+
     </div>
 </section>
 
-<!-- MAIN EXPERIENCE -->
+<!-- BIRTHDAY SCREEN -->
+
 <section class="screen hidden" id="main">
-    <div class="main-content">
 
-        <div class="top-label">Tonight, the universe celebrates</div>
+<div class="main-content">
 
-        <h1 class="hero-title">
-            Happy Birthday
-            <span>Hina.</span>
-        </h1>
+    <div class="top-label">
+        Tonight, the universe celebrates
+    </div>
 
-        <p class="hero-sub">
-            A little universe. A million wishes.<br>
-            And one very special person.
+    <h1 class="hero-title">
+        Happy Birthday
+        <span>Hina.</span>
+    </h1>
+
+    <p class="hero-sub">
+        A little universe. A million wishes.<br>
+        And one very special person.
+    </p>
+
+    <div class="planet-area">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="planet"></div>
+        <div class="moon"></div>
+    </div>
+
+    <div class="message-card">
+        <p>
+            "Some people make the world brighter
+            simply by being in it.
+            Today, that light is all yours."
+        </p>
+    </div>
+
+    <div class="section-label">
+        MAKE A WISH, HINA
+    </div>
+
+    <!-- COMPLETE BIRTHDAY CAKE -->
+
+    <div class="cake" id="cake">
+
+        <div class="candle one">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle two">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle three">
+            <div class="flame"></div>
+        </div>
+
+        <div class="cake-top"></div>
+
+        <div class="cake-top-label">
+            HAPPY BIRTHDAY
+        </div>
+
+        <div class="cake-bottom"></div>
+
+        <div class="cake-name">
+            HINA ♡
+        </div>
+
+        <div class="cake-plate"></div>
+
+    </div>
+
+    <div class="birthday-actions">
+
+        <button class="gold-button" onclick="blowCandles()">
+            ✨ BLOW THE CANDLES
+        </button>
+
+        <button class="gold-button" onclick="openLetter()">
+            💌 OPEN YOUR LETTER
+        </button>
+
+        <button class="gold-button" onclick="toggleMusic()" id="musicBtn">
+            ♫ PLAY MUSIC
+        </button>
+
+    </div>
+
+    <div id="wishText" class="hidden message-card">
+        <p>
+            Your wish has been sent to the stars. ✨
+            May beautiful things find their way to you.
+        </p>
+    </div>
+
+    <div id="letter" class="letter hidden">
+
+        <h3>Dear Hina,</h3>
+
+        <p>
+            Today is all about celebrating you.
+            May your days be filled with genuine smiles,
+            beautiful surprises, endless possibilities
+            and moments that make your heart feel at home.
         </p>
 
-        <div class="planet-area">
-            <div class="orbit"></div>
-            <div class="orbit two"></div>
-            <div class="planet"></div>
-            <div class="moon"></div>
-        </div>
+        <p>
+            May you always find reasons to dream,
+            courage to grow and people who make life
+            a little more beautiful.
+        </p>
 
-        <div class="message-card">
-            <p>
-                "Some people make the world brighter
-                simply by being in it.
-                Today, that light is all yours."
-            </p>
-        </div>
+        <p>
+            Keep shining in your own special way.
+            The world is more beautiful with you in it.
+        </p>
 
-        <div class="section-label">Make a wish, Hina</div>
-
-        <div class="cake" id="cake">
-            <div class="cake-base"></div>
-            <div class="candle"><div class="flame"></div></div>
-            <div class="candle"><div class="flame"></div></div>
-            <div class="candle"><div class="flame"></div></div>
-        </div>
-
-        <div class="birthday-actions">
-            <button class="gold-button" onclick="blowCandles()">
-                ✨ BLOW THE CANDLES
-            </button>
-
-            <button class="gold-button" onclick="openLetter()">
-                💌 OPEN YOUR LETTER
-            </button>
-
-            <button class="gold-button" onclick="toggleMusic()" id="musicBtn">
-                ♫ PLAY MUSIC
-            </button>
-        </div>
-
-        <div id="wishText" class="hidden message-card">
-            <p>
-                Your wish has been sent to the stars. ✨
-                May beautiful things find their way to you.
-            </p>
-        </div>
-
-        <div id="letter" class="letter hidden">
-            <h3>Dear Hina,</h3>
-
-            <p>
-                Today is all about celebrating you.
-                May your days be filled with genuine smiles,
-                beautiful surprises, endless possibilities
-                and moments that make your heart feel at home.
-            </p>
-
-            <p>
-                May you always find reasons to dream,
-                courage to grow and people who make life
-                a little more beautiful.
-            </p>
-
-            <p>
-                Keep shining in your own special way.
-                The world is more beautiful with you in it.
-            </p>
-
-            <p class="signature">
-                With lots of love,<br>
-                Someone who wishes you the best ♡
-            </p>
-        </div>
-
-        <div class="footer">
-            IN A UNIVERSE OF BILLIONS · YOU ARE ONE OF A KIND
-        </div>
+        <p class="signature">
+            With lots of love,<br>
+            Someone who wishes you the best ♡
+        </p>
 
     </div>
-</section>
 
+    <div class="footer">
+        IN A UNIVERSE OF BILLIONS · YOU ARE ONE OF A KIND
+    </div>
+
+</div>
+</section>
 </div>
 
 <script>
@@ -645,29 +747,30 @@ function resizeCanvas() {
     const box = document.getElementById("universe");
     const w = box.clientWidth;
     const h = box.scrollHeight;
+    const dpr = window.devicePixelRatio || 1;
 
-    starsCanvas.width = w * devicePixelRatio;
-    starsCanvas.height = h * devicePixelRatio;
-    confettiCanvas.width = w * devicePixelRatio;
-    confettiCanvas.height = h * devicePixelRatio;
+    starsCanvas.width = w * dpr;
+    starsCanvas.height = h * dpr;
+    confettiCanvas.width = w * dpr;
+    confettiCanvas.height = h * dpr;
 
     starsCanvas.style.width = w + "px";
     starsCanvas.style.height = h + "px";
     confettiCanvas.style.width = w + "px";
     confettiCanvas.style.height = h + "px";
 
-    starCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-    confettiCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     stars = [];
 
-    for(let i=0; i<150; i++) {
+    for(let i = 0; i < 150; i++) {
         stars.push({
-            x: Math.random()*w,
-            y: Math.random()*h,
-            r: Math.random()*1.5+.3,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + .3,
             a: Math.random(),
-            speed: Math.random()*.015+.003
+            speed: Math.random() * .015 + .003
         });
     }
 }
@@ -676,34 +779,40 @@ function drawStars() {
     const w = starsCanvas.clientWidth;
     const h = starsCanvas.clientHeight;
 
-    starCtx.clearRect(0,0,w,h);
+    starCtx.clearRect(0, 0, w, h);
 
     stars.forEach(s => {
         s.a += s.speed;
-        const alpha = .25 + Math.abs(Math.sin(s.a))*.75;
+
+        const alpha = .25 + Math.abs(Math.sin(s.a)) * .75;
 
         starCtx.beginPath();
-        starCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
-        starCtx.fillStyle = "rgba(255,231,205,"+alpha+")";
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starCtx.fillStyle = "rgba(255,231,205," + alpha + ")";
         starCtx.fill();
     });
 
     requestAnimationFrame(drawStars);
 }
 
-function burst(x,y) {
-    const colors = ["#f3a9c6","#e8c995","#fff1e5","#d8a8ec"];
+function burst(x, y) {
+    const colors = [
+        "#f3a9c6",
+        "#e8c995",
+        "#fff1e5",
+        "#d8a8ec"
+    ];
 
-    for(let i=0;i<100;i++) {
+    for(let i = 0; i < 100; i++) {
         particles.push({
-            x:x,
-            y:y,
-            vx:(Math.random()-.5)*9,
-            vy:(Math.random()-.8)*10,
-            life:80+Math.random()*40,
-            color:colors[Math.floor(Math.random()*colors.length)],
-            size:2+Math.random()*4,
-            heart:Math.random()>.7
+            x: x,
+            y: y,
+            vx: (Math.random() - .5) * 9,
+            vy: (Math.random() - .8) * 10,
+            life: 80 + Math.random() * 40,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 4,
+            heart: Math.random() > .7
         });
     }
 }
@@ -712,28 +821,28 @@ function drawConfetti() {
     const w = confettiCanvas.clientWidth;
     const h = confettiCanvas.clientHeight;
 
-    confettiCtx.clearRect(0,0,w,h);
+    confettiCtx.clearRect(0, 0, w, h);
 
-    particles = particles.filter(p=>p.life>0);
+    particles = particles.filter(p => p.life > 0);
 
-    particles.forEach(p=>{
+    particles.forEach(p => {
         p.x += p.vx;
         p.y += p.vy;
         p.vy += .09;
         p.life--;
 
-        confettiCtx.globalAlpha = Math.min(1,p.life/35);
+        confettiCtx.globalAlpha = Math.min(1, p.life / 35);
         confettiCtx.fillStyle = p.color;
 
         if(p.heart) {
-            confettiCtx.font = (p.size*4)+"px serif";
-            confettiCtx.fillText("♥",p.x,p.y);
+            confettiCtx.font = (p.size * 4) + "px serif";
+            confettiCtx.fillText("♥", p.x, p.y);
         } else {
-            confettiCtx.fillRect(p.x,p.y,p.size,p.size*1.8);
+            confettiCtx.fillRect(p.x, p.y, p.size, p.size * 1.8);
         }
     });
 
-    confettiCtx.globalAlpha=1;
+    confettiCtx.globalAlpha = 1;
     requestAnimationFrame(drawConfetti);
 }
 
@@ -743,10 +852,10 @@ function enterUniverse() {
 
     resizeCanvas();
 
-    setTimeout(()=>{
+    setTimeout(() => {
         const box = document.getElementById("universe");
-        burst(box.clientWidth/2,box.scrollHeight*.25);
-    },500);
+        burst(box.clientWidth / 2, box.scrollHeight * .25);
+    }, 500);
 }
 
 function blowCandles() {
@@ -754,8 +863,8 @@ function blowCandles() {
     document.getElementById("wishText").classList.remove("hidden");
 
     const box = document.getElementById("universe");
-    burst(box.clientWidth/2,box.scrollHeight*.63);
 
+    burst(box.clientWidth / 2, box.scrollHeight * .63);
     playChime();
 }
 
@@ -763,46 +872,54 @@ function openLetter() {
     document.getElementById("letter").classList.remove("hidden");
 
     const box = document.getElementById("universe");
-    burst(box.clientWidth/2,box.scrollHeight*.78);
 
-    setTimeout(()=>{
+    burst(box.clientWidth / 2, box.scrollHeight * .78);
+
+    setTimeout(() => {
         document.getElementById("letter").scrollIntoView({
-            behavior:"smooth",
-            block:"center"
+            behavior: "smooth",
+            block: "center"
         });
-    },100);
+    }, 100);
 }
 
 function playChime() {
     try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [523,659,784].forEach((freq,i)=>{
-            const osc=ctx.createOscillator();
-            const gain=ctx.createGain();
+        const ctx = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
 
-            osc.frequency.value=freq;
-            osc.type="sine";
+        [523, 659, 784].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
 
-            gain.gain.setValueAtTime(.001,ctx.currentTime+i*.16);
-            gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.16+.04);
-            gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.7);
+            osc.frequency.value = freq;
+            osc.type = "sine";
+
+            gain.gain.setValueAtTime(.001, ctx.currentTime + i * .16);
+            gain.gain.exponentialRampToValueAtTime(
+                .12, ctx.currentTime + i * .16 + .04
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                .001, ctx.currentTime + i * .16 + .7
+            );
 
             osc.connect(gain);
             gain.connect(ctx.destination);
 
-            osc.start(ctx.currentTime+i*.16);
-            osc.stop(ctx.currentTime+i*.16+.75);
+            osc.start(ctx.currentTime + i * .16);
+            osc.stop(ctx.currentTime + i * .16 + .75);
         });
     } catch(e) {}
 }
 
 function toggleMusic() {
-    const btn=document.getElementById("musicBtn");
+    const btn = document.getElementById("musicBtn");
 
     if(musicPlaying) {
         clearInterval(musicTimer);
-        musicPlaying=false;
-        btn.innerText="♫ PLAY MUSIC";
+        musicPlaying = false;
+        btn.innerText = "♫ PLAY MUSIC";
         return;
     }
 
@@ -812,42 +929,46 @@ function toggleMusic() {
 
         audioContext.resume();
 
-        const notes=[523,659,784,659,587,698,880,784];
-        let index=0;
+        const notes = [523, 659, 784, 659, 587, 698, 880, 784];
+        let index = 0;
 
         function note() {
-            if(!audioContext || audioContext.state!=="running") return;
+            if(!audioContext || audioContext.state !== "running") return;
 
-            const osc=audioContext.createOscillator();
-            const gain=audioContext.createGain();
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
 
-            osc.type="sine";
-            osc.frequency.value=notes[index%notes.length];
+            osc.type = "sine";
+            osc.frequency.value = notes[index % notes.length];
 
-            gain.gain.setValueAtTime(.001,audioContext.currentTime);
-            gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.04);
-            gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.48);
+            gain.gain.setValueAtTime(.001, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                .055, audioContext.currentTime + .04
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                .001, audioContext.currentTime + .48
+            );
 
             osc.connect(gain);
             gain.connect(audioContext.destination);
 
             osc.start();
-            osc.stop(audioContext.currentTime+.5);
+            osc.stop(audioContext.currentTime + .5);
 
             index++;
         }
 
         note();
-        musicTimer=setInterval(note,520);
-        musicPlaying=true;
-        btn.innerText="♫ STOP MUSIC";
+        musicTimer = setInterval(note, 520);
+        musicPlaying = true;
+        btn.innerText = "♫ STOP MUSIC";
 
     } catch(e) {
-        btn.innerText="MUSIC UNAVAILABLE";
+        btn.innerText = "MUSIC UNAVAILABLE";
     }
 }
 
-window.addEventListener("resize",resizeCanvas);
+window.addEventListener("resize", resizeCanvas);
 
 resizeCanvas();
 drawStars();
@@ -860,6 +981,6 @@ drawConfetti();
 
 components.html(
     birthday_html,
-    height=950,
-    scrolling=True,
+    height=1200,
+    scrolling=True
 )
