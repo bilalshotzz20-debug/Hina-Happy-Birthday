@@ -1,9 +1,34 @@
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="For Hina ✦",
+    page_icon="🎂",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+st.markdown("""
+<style>
+[data-testid="stHeader"],[data-testid="stToolbar"],[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],#MainMenu,footer{display:none!important;}
+.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],
+[data-testid="stMainBlockContainer"]{background:#070912!important;}
+[data-testid="stMainBlockContainer"],.block-container{
+    padding:0!important;margin:0!important;max-width:100%!important;
+}
+iframe{width:100%!important;border:none!important;display:block;}
+</style>
+""", unsafe_allow_html=True)
+
+
+HTML = r"""
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>For Hina ✦</title>
+<title>For Hina</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
@@ -19,7 +44,7 @@ html,body{
 }
 button{font-family:inherit;}
 
-/* ---------- background ---------- */
+/* background */
 .aurora-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
 .aurora{position:absolute;border-radius:50%;filter:blur(90px);
   opacity:.4;mix-blend-mode:screen;will-change:transform;}
@@ -43,7 +68,7 @@ main{position:relative;z-index:2;}
 .gone{display:none!important;}
 .wrap{width:min(860px,100%);margin:0 auto;text-align:center;}
 
-/* ---------- intro ---------- */
+/* intro */
 #intro{
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   overflow:hidden;animation:fadeUp 1.3s cubic-bezier(.2,.8,.2,1) both;
@@ -57,17 +82,14 @@ main{position:relative;z-index:2;}
   filter:drop-shadow(0 26px 60px rgba(226,96,150,.28));
 }
 
-/* balloon float */
 #floatG{animation:bob 5.6s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 
-/* squash / fall containers */
 #fallG,#heartG{
   transform-box:view-box;
   transform-origin:160px 145px;
 }
 
-/* impact quiver */
 #heartG.hit{animation:quiver .55s cubic-bezier(.36,.07,.19,.97) both;}
 @keyframes quiver{
   0%,100%{transform:translate(0,0) rotate(0) scale(1);}
@@ -78,7 +100,6 @@ main{position:relative;z-index:2;}
   86%{transform:translate(-2px,1px) rotate(-.6deg);}
 }
 
-/* deflate */
 #fallG.deflate{animation:deflate .95s cubic-bezier(.4,0,.7,1) forwards;}
 @keyframes deflate{
   0%{transform:scale(1,1);}
@@ -87,7 +108,6 @@ main{position:relative;z-index:2;}
   100%{transform:scale(1.15,.3) rotate(10deg);}
 }
 
-/* fall */
 #fallG.falling{animation:fall 1.9s cubic-bezier(.45,0,.85,.55) forwards;}
 @keyframes fall{
   0%{transform:translateY(0) rotate(10deg) scale(1.15,.3);opacity:1;}
@@ -95,7 +115,6 @@ main{position:relative;z-index:2;}
   100%{transform:translateY(520px) rotate(46deg) scale(1.05,.22);opacity:0;}
 }
 
-/* arrow */
 #arrowG{transform:translate(360px,140px);opacity:0;}
 #arrowG.fly{animation:arrowFly .52s cubic-bezier(.5,.02,.75,.55) forwards;}
 @keyframes arrowFly{
@@ -117,7 +136,7 @@ main{position:relative;z-index:2;}
 .lede{font-size:13px;line-height:2.1;color:var(--ink);letter-spacing:.8px;
   margin:0 0 34px;font-weight:300;}
 
-/* ---------- buttons ---------- */
+/* buttons */
 .btn{position:relative;border:1px solid var(--line);color:var(--cream);
   background:linear-gradient(120deg,rgba(166,108,130,.55),rgba(101,64,94,.55));
   border-radius:999px;padding:16px 30px;cursor:pointer;
@@ -139,7 +158,7 @@ main{position:relative;z-index:2;}
   box-shadow:0 0 34px rgba(246,170,203,.35),inset 0 1px 0 rgba(255,255,255,.18);}
 .btn.ghost{background:rgba(255,255,255,.03);}
 
-/* ---------- main ---------- */
+/* main */
 #main{padding-top:64px;animation:fadeUp 1.1s cubic-bezier(.2,.8,.2,1) both;}
 .tag{font-size:10px;letter-spacing:6px;text-transform:uppercase;
   color:var(--gold);opacity:.9;}
@@ -166,7 +185,7 @@ main{position:relative;z-index:2;}
 .section-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;
   color:var(--gold);opacity:.9;margin:46px 0 4px;}
 
-/* ---------- cake ---------- */
+/* cake */
 .cake-box{width:min(300px,80vw);margin:6px auto 2px;position:relative;}
 .cake-svg{width:100%;height:auto;overflow:visible;}
 .candle{cursor:pointer;}
@@ -200,7 +219,7 @@ main{position:relative;z-index:2;}
 .footer{font-size:9px;letter-spacing:4px;text-transform:uppercase;
   color:#7d7288;margin:60px 0 46px;}
 
-/* ---------- song panel ---------- */
+/* song panel */
 #songStage{
   position:fixed;inset:0;z-index:85;display:none;
   align-items:center;justify-content:center;padding:24px;
@@ -252,7 +271,7 @@ main{position:relative;z-index:2;}
 .song-end.on{opacity:1;}
 .song-controls{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-/* ---------- letter modal ---------- */
+/* letter modal */
 .modal{position:fixed;inset:0;z-index:90;display:none;
   align-items:center;justify-content:center;padding:24px;
   background:rgba(5,6,14,.72);
@@ -278,7 +297,7 @@ main{position:relative;z-index:2;}
   transition:background .2s,transform .2s;}
 .close:hover{background:#fff;transform:rotate(90deg);}
 
-/* ---------- fx ---------- */
+/* fx */
 .flash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;
   background:radial-gradient(circle at 50% 38%,rgba(255,235,245,.92),rgba(246,170,203,0) 62%);}
 .flash.on{animation:flash .9s ease-out forwards;}
@@ -323,10 +342,10 @@ main{position:relative;z-index:2;}
 
 <main>
 
-  <!-- ============ INTRO ============ -->
+  <!-- INTRO -->
   <section id="intro" class="scene">
     <div class="wrap">
-      <p class="eyebrow">A tiny universe · made just for Hina</p>
+      <p class="eyebrow">A tiny universe &middot; made just for Hina</p>
 
       <div class="stage">
         <svg class="balloon-svg" viewBox="0 0 320 460" aria-hidden="true">
@@ -350,13 +369,11 @@ main{position:relative;z-index:2;}
           <g id="floatG">
             <g id="fallG">
 
-              <!-- string -->
               <path class="string"
                     d="M160,222 C148,252 172,278 160,308 C148,338 172,364 160,394"
                     fill="none" stroke="url(#strand)" stroke-width="1.6"
                     stroke-linecap="round"/>
 
-              <!-- heart balloon -->
               <g id="heartG">
                 <circle cx="160" cy="150" r="120" fill="url(#hglow)"/>
                 <path class="heart"
@@ -368,12 +385,10 @@ main{position:relative;z-index:2;}
                          opacity=".4" transform="rotate(-30 127 112)"/>
                 <ellipse cx="199" cy="194" rx="24" ry="12" fill="#fff"
                          opacity=".07" transform="rotate(20 199 194)"/>
-                <!-- knot -->
                 <path d="M160,206 L160,222" stroke="#7a1e43" stroke-width="2.6" stroke-linecap="round"/>
                 <path d="M151,220 L169,220 L160,234 Z" fill="#8e2451"/>
               </g>
 
-              <!-- arrow -->
               <g id="arrowG">
                 <rect x="0" y="-2.6" width="152" height="5.2" rx="2.6" fill="#e9c795"/>
                 <rect x="0" y="-1" width="152" height="2" fill="#fff5e6" opacity=".55"/>
@@ -392,11 +407,11 @@ main{position:relative;z-index:2;}
         Somewhere among all the stars,<br>
         one shines a little brighter tonight.
       </p>
-      <button class="btn" id="enterBtn">Release the arrow ✦</button>
+      <button class="btn" id="enterBtn">Release the arrow &#10022;</button>
     </div>
   </section>
 
-  <!-- ============ MAIN ============ -->
+  <!-- MAIN -->
   <section id="main" class="scene gone">
     <div class="wrap">
       <div class="tag">Tonight, the universe celebrates</div>
@@ -406,7 +421,6 @@ main{position:relative;z-index:2;}
         And one very irreplaceable person.
       </p>
 
-      <!-- heart + arrow motif -->
       <div class="motif-box">
         <svg class="heart-motif" viewBox="0 0 320 320" aria-hidden="true">
           <defs>
@@ -442,17 +456,16 @@ main{position:relative;z-index:2;}
       </div>
 
       <div class="quote">
-        <p>“Some people make the world brighter simply by being in it.
-           Today, that light is all yours, Hina.”</p>
+        <p>&ldquo;Some people make the world brighter simply by being in it.
+           Today, that light is all yours, Hina.&rdquo;</p>
       </div>
 
       <div style="margin:26px auto 4px;">
-        <button class="btn sing" id="singBtn">🎵 Sing “Happy Birthday” to Hina</button>
+        <button class="btn sing" id="singBtn">&#127925; Sing &ldquo;Happy Birthday&rdquo; to Hina</button>
       </div>
 
       <div class="section-label">Make a wish, Hina</div>
 
-      <!-- cake -->
       <div class="cake-box">
         <svg class="cake-svg" viewBox="0 0 320 300" aria-label="Birthday cake">
           <defs>
@@ -486,11 +499,9 @@ main{position:relative;z-index:2;}
             </radialGradient>
           </defs>
 
-          <!-- plate -->
           <ellipse cx="160" cy="272" rx="126" ry="17" fill="url(#plateG)" opacity=".95"/>
           <ellipse cx="160" cy="270" rx="126" ry="15" fill="#ffeef4" opacity=".35"/>
 
-          <!-- bottom tier -->
           <rect x="52" y="182" width="216" height="86" rx="16" fill="url(#tierA)"/>
           <ellipse cx="160" cy="182" rx="108" ry="17" fill="#fff2f7"/>
           <g fill="#fff2f7">
@@ -501,9 +512,8 @@ main{position:relative;z-index:2;}
           </g>
           <text x="160" y="240" text-anchor="middle"
                 font-family="Cormorant Garamond,serif" font-size="27"
-                letter-spacing="3" fill="#fff7f2">HINA ♡</text>
+                letter-spacing="3" fill="#fff7f2">HINA &#9825;</text>
 
-          <!-- top tier -->
           <rect x="94" y="112" width="132" height="74" rx="14" fill="url(#tierB)"/>
           <ellipse cx="160" cy="112" rx="66" ry="12" fill="#fffafc"/>
           <g fill="#fffafc">
@@ -512,7 +522,6 @@ main{position:relative;z-index:2;}
             <circle cx="196" cy="120" r="8"/><circle cx="216" cy="122" r="7"/>
           </g>
 
-          <!-- candles -->
           <g class="candle" data-i="0">
             <rect x="119" y="76" width="10" height="40" rx="4" fill="url(#candleG)"/>
             <line x1="124" y1="76" x2="124" y2="68" stroke="#5a3b4a" stroke-width="1.6" stroke-linecap="round"/>
@@ -560,7 +569,7 @@ main{position:relative;z-index:2;}
       <p class="cake-hint" id="cakeHint">Tap each candle to blow it out</p>
 
       <div class="actions">
-        <button class="btn small ghost" id="letterBtn">Read the letter ✉</button>
+        <button class="btn small ghost" id="letterBtn">Read the letter &#9993;</button>
       </div>
 
       <div id="wishBox"></div>
@@ -570,7 +579,7 @@ main{position:relative;z-index:2;}
   </section>
 </main>
 
-<!-- ============ SONG PANEL ============ -->
+<!-- SONG PANEL -->
 <div id="songStage">
   <div class="song-inner">
     <p class="song-eyebrow">a song, just for you</p>
@@ -582,30 +591,30 @@ main{position:relative;z-index:2;}
       <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <p class="song-end" id="songEnd">make a wish, Hina ✦</p>
+    <p class="song-end" id="songEnd">make a wish, Hina &#10022;</p>
 
     <div class="song-controls">
-      <button class="btn small ghost" id="replayBtn">↺ Play again</button>
+      <button class="btn small ghost" id="replayBtn">&#8634; Play again</button>
       <button class="btn small" id="closeSong">Close</button>
     </div>
   </div>
 </div>
 
-<!-- ============ LETTER ============ -->
+<!-- LETTER -->
 <div class="modal" id="letterModal">
   <div class="letter">
-    <button class="close" id="closeLetter">✕</button>
+    <button class="close" id="closeLetter">&#10005;</button>
     <h3>Dear Hina,</h3>
     <p>If I could hand you one thing today, it wouldn't be wrapped in paper.
-       It would be the feeling of being completely, unapologetically loved —
+       It would be the feeling of being completely, unapologetically loved &mdash;
        the kind that doesn't ask you to be anything other than exactly who you are.</p>
     <p>You have this quiet way of making ordinary days feel like something worth
-       keeping. A conversation, a laugh, a small hello — somehow they all land
+       keeping. A conversation, a laugh, a small hello &mdash; somehow they all land
        softer because it's you.</p>
     <p>So today the universe is doing what it should: taking a moment, turning
        everything down, and pointing at you. Happy birthday. Thank you for existing
        in the same timeline as me.</p>
-    <p class="sign">always, with love ✦</p>
+    <p class="sign">always, with love</p>
   </div>
 </div>
 
@@ -615,7 +624,7 @@ main{position:relative;z-index:2;}
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-  /* ---------------- stars ---------------- */
+  /* stars */
   var cv = document.getElementById('stars');
   var sctx = cv.getContext('2d');
   var W = 0, H = 0, stars = [];
@@ -655,8 +664,8 @@ main{position:relative;z-index:2;}
   }
   drawStars();
 
-  /* ---------------- burst hearts ---------------- */
-  var CHARS = ['♥','♡','✦','❥','💗','💖','❤'];
+  /* burst hearts */
+  var CHARS = ['\u2665','\u2661','\u2726','\u2765','\uD83D\uDC97','\uD83D\uDC96','\u2764'];
   var COLORS = ['#f6aacb','#e9c795','#ffffff','#e07fa6','#f6e2c2','#d5a8ee'];
 
   function burst(n, cx, cy, power){
@@ -687,7 +696,7 @@ main{position:relative;z-index:2;}
     }
   }
 
-  /* ---------------- audio ---------------- */
+  /* audio */
   var audioCtx = null;
   function ensureAudio(){
     if (!audioCtx){
@@ -733,7 +742,7 @@ main{position:relative;z-index:2;}
     o2.stop(when + dur + 0.05);
   }
 
-  /* ---------------- intro: arrow sequence ---------------- */
+  /* intro arrow sequence */
   var intro    = $('#intro');
   var main     = $('#main');
   var enterBtn = $('#enterBtn');
@@ -754,13 +763,11 @@ main{position:relative;z-index:2;}
     if (busy) return;
     busy = true;
     enterBtn.style.pointerEvents = 'none';
-    enterBtn.textContent = '✦';
+    enterBtn.textContent = '\u2726';
     ensureAudio();
 
-    // 1. arrow flies
     arrowG.classList.add('fly');
 
-    // 2. impact
     setTimeout(function(){
       arrowG.classList.remove('fly');
       arrowG.classList.add('stuck');
@@ -775,13 +782,11 @@ main{position:relative;z-index:2;}
       burst(26, c.x, c.y, 1);
       setTimeout(function(){ burst(14, c.x, c.y + 20, 0.7); }, 260);
 
-      // 3. deflate
       setTimeout(function(){
         heartG.classList.remove('hit');
         fallG.classList.add('deflate');
       }, 520);
 
-      // 4. fall
       setTimeout(function(){
         fallG.classList.remove('deflate');
         fallG.classList.add('falling');
@@ -790,7 +795,6 @@ main{position:relative;z-index:2;}
         var c2 = heartCenter();
         burst(12, c2.x, c2.y + 40, 0.8);
 
-        // 5. reveal main
         setTimeout(function(){
           intro.classList.add('gone');
           main.classList.remove('gone');
@@ -803,7 +807,7 @@ main{position:relative;z-index:2;}
 
   enterBtn.addEventListener('click', shoot);
 
-  /* ---------------- candles ---------------- */
+  /* candles */
   var candles = $$('.candle');
   var outCount = 0;
   var wishBox = $('#wishBox');
@@ -819,10 +823,10 @@ main{position:relative;z-index:2;}
       burst(6, r.left + r.width / 2, r.top + r.height * 0.3, 0.5);
 
       if (outCount === candles.length){
-        cakeHint.textContent = 'all candles out ✦';
+        cakeHint.textContent = 'all candles out';
         setTimeout(function(){
           wishBox.innerHTML =
-            '<div class="wish"><p>Wish made. And honestly, Hina — ' +
+            '<div class="wish"><p>Wish made. And honestly, Hina &mdash; ' +
             'whatever you just wished for, you deserve it. All of it.</p></div>';
           var r2 = cakeHint.getBoundingClientRect();
           burst(24, window.innerWidth / 2, r2.top - 30, 1.1);
@@ -831,7 +835,7 @@ main{position:relative;z-index:2;}
     });
   });
 
-  /* ---------------- letter ---------------- */
+  /* letter */
   var letterModal = $('#letterModal');
   $('#letterBtn').addEventListener('click', function(){
     letterModal.classList.add('open');
@@ -843,7 +847,7 @@ main{position:relative;z-index:2;}
     if (e.target === letterModal) letterModal.classList.remove('open');
   });
 
-  /* ---------------- song ---------------- */
+  /* song */
   var SONG = [
     [ {w:'Happy',    n:['G4','G4'], d:[0.5,0.5]},
       {w:'birthday', n:['A4','G4'], d:[1,1]},
@@ -863,21 +867,21 @@ main{position:relative;z-index:2;}
       {w:'you',      n:['C5'],      d:[2]} ]
   ];
 
-  var BEAT = 0.5;        // seconds per beat
-  var LEAD = 0.45;       // delay before music starts
+  var BEAT = 0.5;
+  var LEAD = 0.45;
 
   var lyricsBox = $('#lyricsBox');
   var songBars  = $('#songBars');
   var songEnd   = $('#songEnd');
   var songStage = $('#songStage');
 
-  var wordEls = [];      // [line][word] DOM refs
+  var wordEls = [];
   var timers = [];
 
   function buildLyrics(){
     lyricsBox.innerHTML = '';
     wordEls = [];
-    SONG.forEach(function(line, li){
+    SONG.forEach(function(line){
       var p = document.createElement('p');
       p.className = 'lyr-line';
       var refs = [];
@@ -928,7 +932,6 @@ main{position:relative;z-index:2;}
           pending.push({ freq: FREQ[note], start: beatCursor, dur: wd.d[k] });
           beatCursor += wd.d[k];
         });
-        // schedule word highlight
         var startMs = (startBeat * BEAT) * 1000 + LEAD * 1000;
         var endMs   = (beatCursor * BEAT) * 1000 + LEAD * 1000;
         (function(li2, wi2, sMs, eMs){
@@ -948,7 +951,6 @@ main{position:relative;z-index:2;}
       });
     });
 
-    // play notes
     if (ctx){
       pending.forEach(function(p){
         playNote(p.freq, t0 + p.start * BEAT, p.dur * BEAT);
@@ -979,7 +981,6 @@ main{position:relative;z-index:2;}
     resetLyrics();
   });
 
-  /* ---------------- keyboard ---------------- */
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){
       songStage.classList.remove('on');
@@ -993,3 +994,6 @@ main{position:relative;z-index:2;}
 </script>
 </body>
 </html>
+"""
+
+components.html(HTML, height=2600, scrolling=True)
